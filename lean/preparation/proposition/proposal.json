@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "distinct integers",
+      "id": "distinct",
+      "lean_fragment": "(∀ i, 0 < a i) ∧ Function.Injective a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "concatenation of digits",
+      "id": "digits",
+      "lean_fragment": "(List.range count).flatMap (fun i => writtenDecimal (a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "absolute differences between consecutive terms",
+      "id": "difference",
+      "lean_fragment": "(a i - a (i+1)) + (a (i+1) - a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the same as the concatenation",
+      "id": "agreement",
+      "lean_fragment": "(writtenTerms a (i+2))[i]? = (writtenDifferences a (i+1))[i]?",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically first",
+      "id": "least",
+      "lean_fragment": "compatible a ∧ ∀ b, compatible b → streamLexLE a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this sequence is a permutation of the natural numbers remains an open question",
+      "id": "permutation",
+      "lean_fragment": "∃ a : ℕ → ℕ, leastCompatible a ∧ ∀ n : ℕ, 0 < n → ∃ i, a i = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every positive integer is attained by the exact lexicographic minimum with no finite cutoff. Distinctness supplies uniqueness of each occurrence.",
+      "credit": "Eric Angelini and Jean-Marc Falcoz defined the sequence. Rémy Sigrist recorded the permutation question and the later occurrence of 42 on July 4, 2018.",
+      "motivation": "Determine whether the global digit-stream constraint and lexicographic minimum cover every positive integer.",
+      "statement": "Is the lexicographically least infinite sequence of distinct positive integers whose ordinary decimal digit stream equals the stream of its successive absolute differences a permutation of the positive integers?",
+      "title": "Is the absolute-difference decimal-stream sequence a permutation of the positive integers"
+    },
+    "zh": {
+      "contribution": "命题问按字典序最小且符合完整数位规则的数列能否取遍正整数，不限制检查长度。各项互异确保每个数至多出现一次。",
+      "credit": "Eric Angelini 和 Jean-Marc Falcoz 定义了这个数列。Rémy Sigrist 于 2018 年 7 月 4 日记录了排列问题和 42 的后来出现。",
+      "motivation": "确定同时满足全局数字串约束与字典序最小条件的数列能否取遍正整数。",
+      "statement": "考察各项互异的正整数无穷数列，要求各项的普通十进制数字串与相邻项绝对差的数字串相同。满足此条件且按字典序最小的数列是否为正整数的一个排列？",
+      "title": "绝对差十进制数位串数列是否是正整数排列"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-121921-782C-AbsoluteDifferenceDecimalStreamPermutation",
+  "review_scope": {
+    "boundary_cases": "The source's first term is displayed at index one. Lean's internal index zero denotes that same position without changing coverage. Zero is excluded as a sequence term. The streams compare digits globally and may cross different term boundaries.",
+    "correspondence": {
+      "conclusion": "An infinite lexicographic minimum exists and contains each positive integer. Under the source's stipulated well-definedness, the existential formulation says exactly that this least sequence is a permutation.",
+      "correspondence": "Every ordinary decimal representation contributes a digit. For digit index i the first i plus two terms and first i plus one differences reach that index. The ordering tests equality or an initial equal stretch followed by a smaller entry. Injectivity and existence of an index for every positive integer express a permutation.",
+      "definitions": "The written decimal digits are reversed from the library's least-significant-first convention. The two finite concatenations supply the digit for each index of the infinite streams.",
+      "hypotheses": "Use ordinary decimal expansions with the most significant digit first and without leading zeros. Compare two infinite digit streams, the concatenated terms and the concatenated absolute differences of successive terms. At the first distinct position, the stream with the smaller integer term is lexicographically earlier. Every term is positive and different from all others.",
+      "reviewer": "site-review-wLS3PKCj-E2mfGqi9qYtSu19VBI_VY08X3a7Lk61_c4",
+      "scope": "The comparison ranges over all compatible infinite sequences. The statement requires no greedy finite-extension assumption or bound on first occurrence.",
+      "source_statement": "Is the lexicographically least infinite sequence of distinct positive integers whose ordinary decimal digit stream equals the stream of its successive absolute differences a permutation of the positive integers?"
+    },
+    "dependencies": "Natural-number decimal digits, finite lists, absolute difference expressed by the sum of two truncated differences, first differing index, injectivity and ordinary function quantification.",
+    "domains": "Infinite lists indexed by natural numbers, positive integer terms, ordinary base ten and absolute differences of adjacent terms.",
+    "nonvacuity": "The linked 15032 positions have distinct positive values and the two emitted strings agree through 40938 comparable digits. The source's comparison of one, two and four with the first two differences exercises the digit boundary convention.",
+    "preparer": "site-publication-4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+    "reviewer": "site-review-wLS3PKCj-E2mfGqi9qYtSu19VBI_VY08X3a7Lk61_c4",
+    "source_sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
+    "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Angelini",
+      "Jean-Marc Falcoz",
+      "Rémy Sigrist"
+    ],
+    "locator": "OEIS A301807, revision 20, lines 5 to 8, definition and permutation question",
+    "path": "README.md",
+    "prior_credit": "Eric Angelini and Jean-Marc Falcoz defined the sequence. Rémy Sigrist recorded the permutation question and the later occurrence of 42 on July 4, 2018.",
+    "revision": "4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+    "sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d"
+  },
+  "source_digest": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
+  "sources": {
+    "README.md": {
+      "sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Basic\n\ndef writtenDecimal (x : ℕ) : List ℕ :=\n  if x = 0 then [0] else (Nat.digits 10 x).reverse\n\ndef writtenTerms (a : ℕ → ℕ) (count : ℕ) : List ℕ :=\n  (List.range count).flatMap (fun i => writtenDecimal (a i))\n\ndef writtenDifferences (a : ℕ → ℕ) (count : ℕ) : List ℕ :=\n  (List.range count).flatMap (fun i => writtenDecimal ((a i - a (i+1)) + (a (i+1) - a i)))\n\ndef compatible (a : ℕ → ℕ) : Prop :=\n  (∀ i, 0 < a i) ∧ Function.Injective a ∧\n  ∀ i, (writtenTerms a (i+2))[i]? = (writtenDifferences a (i+1))[i]?\n\ndef streamLexLE (a b : ℕ → ℕ) : Prop :=\n  a = b ∨ ∃ i, (∀ j < i, a j = b j) ∧ a i < b i\n\ndef leastCompatible (a : ℕ → ℕ) : Prop :=\n  compatible a ∧ ∀ b, compatible b → streamLexLE a b\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, leastCompatible a ∧ ∀ n : ℕ, 0 < n → ∃ i, a i = n\n\n",
+    "state": "preparing",
+    "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b"
+  },
+  "target_id": "proposition"
+}
