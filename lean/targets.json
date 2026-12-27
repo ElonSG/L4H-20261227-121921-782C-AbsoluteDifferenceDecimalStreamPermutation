@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-121921-782C-AbsoluteDifferenceDecimalStreamPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b",
+      "source": {
+        "revision": "4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+        "path": "README.md",
+        "sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
+        "authors": [
+          "Eric Angelini",
+          "Jean-Marc Falcoz",
+          "Rémy Sigrist"
+        ],
+        "locator": "OEIS A301807, revision 20, lines 5 to 8, definition and permutation question",
+        "prior_credit": "Eric Angelini and Jean-Marc Falcoz defined the sequence. Rémy Sigrist recorded the permutation question and the later occurrence of 42 on July 4, 2018."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the lexicographically least infinite sequence of distinct positive integers whose ordinary decimal digit stream equals the stream of its successive absolute differences a permutation of the positive integers?",
+          "title": "Is the absolute-difference decimal-stream sequence a permutation of the positive integers",
+          "value": "The target asks whether every positive integer is attained by the exact lexicographic minimum with no finite cutoff. Distinctness supplies uniqueness of each occurrence."
+        },
+        "zh": {
+          "statement": "考察各项互异的正整数无穷数列，要求各项的普通十进制数字串与相邻项绝对差的数字串相同。满足此条件且按字典序最小的数列是否为正整数的一个排列？",
+          "title": "绝对差十进制数位串数列是否是正整数排列",
+          "value": "命题问按字典序最小且符合完整数位规则的数列能否取遍正整数，不限制检查长度。各项互异确保每个数至多出现一次。"
+        }
+      }
+    }
+  }
 }
