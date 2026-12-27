@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b",
-      "source": {
-        "revision": "4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
-        "path": "README.md",
-        "sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
-        "authors": [
-          "Eric Angelini",
-          "Jean-Marc Falcoz",
-          "Rémy Sigrist"
-        ],
-        "locator": "OEIS A301807, revision 20, lines 5 to 8, definition and permutation question",
-        "prior_credit": "Eric Angelini and Jean-Marc Falcoz defined the sequence. Rémy Sigrist recorded the permutation question and the later occurrence of 42 on July 4, 2018."
-      },
       "reading": {
         "en": {
           "statement": "Is the lexicographically least infinite sequence of distinct positive integers whose ordinary decimal digit stream equals the stream of its successive absolute differences a permutation of the positive integers?",
@@ -37,7 +23,45 @@
           "title": "绝对差十进制数位串数列是否是正整数排列",
           "value": "命题问按字典序最小且符合完整数位规则的数列能否取遍正整数，不限制检查长度。各项互异确保每个数至多出现一次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The source's first term is displayed at index one. Lean's internal index zero denotes that same position without changing coverage. Zero is excluded as a sequence term. The streams compare digits globally and may cross different term boundaries.",
+        "correspondence": {
+          "conclusion": "An infinite lexicographic minimum exists and contains each positive integer. Under the source's stipulated well-definedness, the existential formulation says exactly that this least sequence is a permutation.",
+          "correspondence": "Every ordinary decimal representation contributes a digit. For digit index i the first i plus two terms and first i plus one differences reach that index. The ordering tests equality or an initial equal stretch followed by a smaller entry. Injectivity and existence of an index for every positive integer express a permutation.",
+          "definitions": "The written decimal digits are reversed from the library's least-significant-first convention. The two finite concatenations supply the digit for each index of the infinite streams.",
+          "hypotheses": "Use ordinary decimal expansions with the most significant digit first and without leading zeros. Compare two infinite digit streams, the concatenated terms and the concatenated absolute differences of successive terms. At the first distinct position, the stream with the smaller integer term is lexicographically earlier. Every term is positive and different from all others.",
+          "reviewer": "site-review-wLS3PKCj-E2mfGqi9qYtSu19VBI_VY08X3a7Lk61_c4",
+          "scope": "The comparison ranges over all compatible infinite sequences. The statement requires no greedy finite-extension assumption or bound on first occurrence.",
+          "source_statement": "Is the lexicographically least infinite sequence of distinct positive integers whose ordinary decimal digit stream equals the stream of its successive absolute differences a permutation of the positive integers?"
+        },
+        "dependencies": "Natural-number decimal digits, finite lists, absolute difference expressed by the sum of two truncated differences, first differing index, injectivity and ordinary function quantification.",
+        "domains": "Infinite lists indexed by natural numbers, positive integer terms, ordinary base ten and absolute differences of adjacent terms.",
+        "evidence": {
+          "audit_sha256": "34580af982db9c39103ae453caf155bd674ad53668f5ed3e20718356a262d739",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09ac9b8d5d205939ab3a4de808a34a448453dcc08e95e71536baf77d43c371e3"
+        },
+        "nonvacuity": "The linked 15032 positions have distinct positive values and the two emitted strings agree through 40938 comparable digits. The source's comparison of one, two and four with the first two differences exercises the digit boundary convention.",
+        "preparer": "site-publication-4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+        "reviewer": "site-review-wLS3PKCj-E2mfGqi9qYtSu19VBI_VY08X3a7Lk61_c4",
+        "source_sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
+        "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b"
+      },
+      "source": {
+        "authors": [
+          "Eric Angelini",
+          "Jean-Marc Falcoz",
+          "Rémy Sigrist"
+        ],
+        "locator": "OEIS A301807, revision 20, lines 5 to 8, definition and permutation question",
+        "path": "README.md",
+        "prior_credit": "Eric Angelini and Jean-Marc Falcoz defined the sequence. Rémy Sigrist recorded the permutation question and the later occurrence of 42 on July 4, 2018.",
+        "revision": "4b0c5091bd64f8b9e8a21c6ffd15537ca4c64452",
+        "sha256": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d"
+      },
+      "state": "ready",
+      "target_digest": "4e8025e2f1eb6c89b0bbd498398d59bdc0044d3085922d27159ed9e834faaf3b"
     }
   }
 }
