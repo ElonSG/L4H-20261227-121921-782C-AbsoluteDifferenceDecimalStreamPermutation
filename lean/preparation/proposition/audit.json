@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside the candidate term domain, and using the same index does not violate injectivity.",
+      "clause": "distinct",
+      "conclusion": "Any two distinct indices give different terms, so a value cannot appear more than once.",
+      "definitions": "Terms are natural integers; strict positivity selects the sequence of interest and function injectivity formalizes distinctness.",
+      "dependencies": "Only the natural order and the usual function-injectivity predicate are needed for these two conditions.",
+      "hypotheses": "The admissible class requires both strict positivity and injectivity before the stream equation is checked.",
+      "nonvacuity": "The increasing powers of two give an infinite sequence of positive and pairwise distinct terms.",
+      "quantifiers": "Every time index is an arbitrary natural, with positivity checked across the whole infinite sequence.",
+      "scope_and_credit": "The positive interpretation accords with the comparison to the list of positive integers in source lines five through eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word containing ten contributes first one then zero. The checked example needs this placement of zero.",
+      "clause": "digits",
+      "conclusion": "Flat mapping the written words in range order concatenates each whole word without separators.",
+      "definitions": "The mathematical digits function returns least-significant-first digits, so reversing it gives the ordinary written order.",
+      "dependencies": "The Lean check uses the nonemptiness of natural digits for positive inputs and the length-preserving list reversal.",
+      "hypotheses": "All terms are strictly positive; the explicit zero branch assigns the correct standalone digit without a leading zero.",
+      "nonvacuity": "Each written word has at least one digit; the component comparing an actual digit cannot run past the available prefix.",
+      "quantifiers": "The finite concatenation operator is evaluated for arbitrary counts of initial sequence terms and arbitrary input values.",
+      "scope_and_credit": "The ordinary decimal stream is the one illustrated by the original examples in the native sequence record.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the decreasing pair sixteen and fifteen the difference is one, just as the native example records.",
+      "clause": "difference",
+      "conclusion": "The concatenation uses each difference exactly once, starting with the first pair and keeping the original order.",
+      "definitions": "The sum of the two truncated natural differences equals absolute difference; at most one of those summands is nonzero.",
+      "dependencies": "Only natural subtraction and ordinary written decimal digits are used in the emitted difference stream.",
+      "hypotheses": "Consecutive entries of a compatible sequence are distinct, making each absolute difference strictly positive.",
+      "nonvacuity": "For the powers of two the absolute difference at each position is exactly the term at that position.",
+      "quantifiers": "A difference is formed for every natural position having its next position in the infinite list.",
+      "scope_and_credit": "The clause compares differences rather than sums, so it does not conflate the adjacent-sum variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At digit index zero both lookups exist. An unmatched leading zero in the pending suffix cannot match a later positive difference word.",
+      "clause": "agreement",
+      "conclusion": "These prefixes always reach the index, so equality of option values gives equality of the present digits.",
+      "definitions": "The option lookups on the two concatenations recover the digits at the given zero-based position.",
+      "dependencies": "The proof uses nonempty decimal words and the fact that flat mapping over successively larger ranges appends words.",
+      "hypotheses": "The term prefix contains two more terms than the digit index and the difference prefix contains one more difference.",
+      "nonvacuity": "The fresh Lean proof establishes both digit lookups are present at every index, and powers of two satisfy the equality.",
+      "quantifiers": "Equality is tested at every natural digit position, rather than just at term boundaries or within a fixed initial segment.",
+      "scope_and_credit": "This is the same globally concatenated digit equality as line five and the split-column illustration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the eleventh displayed position candidate thirteen fits the compared finite digits but leaves a leading-zero suffix, so it is excluded from infinite competitors.",
+      "clause": "least",
+      "conclusion": "A least witness has no compatible competitor that agrees earlier and has a smaller term at its first difference.",
+      "definitions": "The first disagreement condition tests the earlier indices for equality, then compares the two terms at the differing index.",
+      "dependencies": "The checked argument uses the least natural choice for each extendable prefix and transfer of all relevant checks along equal prefixes.",
+      "hypotheses": "Only sequences satisfying positivity, distinctness and all digit equations take part in the minimum.",
+      "nonvacuity": "Lean constructs a least witness by maintaining an extendable prefix, selecting a least possible next value, and proving the limit sequence remains compatible.",
+      "quantifiers": "The least sequence is compared with every infinite candidate in the exact compatible class.",
+      "scope_and_credit": "The lexicographic comparison is between integer sequences and preserves the original meaning of lexicographically first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Value one is admitted and value zero is outside the stated codomain; the position numbering does not change the permutation property.",
+      "clause": "permutation",
+      "conclusion": "Every positive value is attained at least once and, by injectivity, exactly once in the least sequence if the conjecture holds.",
+      "definitions": "Surjectivity onto the positive integers is combined with the injectivity already contained in compatibility.",
+      "dependencies": "The final existence statement depends on the previously specified compatibility and ordering predicates and the unbounded occurrence quantifier.",
+      "hypotheses": "The witness must be a lexicographic minimum within the full infinite class, not merely a sequence passing a finite check.",
+      "nonvacuity": "The least sequence exists by the checked argument, but neither the table nor that argument establishes full surjectivity.",
+      "quantifiers": "For every strictly positive natural value a term index is required, with no upper bound on the value or its occurrence index.",
+      "scope_and_credit": "Sigrist explicitly states this open permutation question in the July 4, 2018 edit, while Angelini and Falcoz supplied the sequence definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09ac9b8d5d205939ab3a4de808a34a448453dcc08e95e71536baf77d43c371e3",
+  "repository": "lean4human/L4H-20261227-121921-782C-AbsoluteDifferenceDecimalStreamPermutation",
+  "reviewer_operation": "site-review-wLS3PKCj-E2mfGqi9qYtSu19VBI_VY08X3a7Lk61_c4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact assigned Lean proposition has the same positive, pairwise-distinct terms, ordinary decimal expansions, absolute differences, positional equality of concatenations, lexicographic minimality, and unrestricted occurrence condition as the two language versions. The sufficient finite digit prefixes both contain the index being compared, independently checked in Lean for every digit index. The finite digit check therefore cannot succeed from two missing positions. I also verified that powers of two give one infinite compatible sequence and used finite-prefix agreement to prove that the lexicographic minimum exists. As a fresh check on leastness, the locally matching candidate 13 after the tenth displayed term leaves an untranslated suffix beginning with zero. It cannot continue because a positive absolute difference has no leading zero. The listed value 24 leaves a suffix beginning with five. The target compares infinite witnesses, so it excludes the dead-end candidate correctly. The condition that every positive integer occurs is still open.",
+  "source_digest": "f31dfe0b46fa801a6f5b337e9bf29a65e88c29642c20f37024eb753289f24b3d",
+  "target_id": "proposition"
+}
